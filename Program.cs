@@ -59,10 +59,11 @@ foreach (Character character in characters.Skip(5).Take(5))
 }
 
 // which characters were created in 1995
-foreach (Character character in characters.Where(c => c.YearCreated == 1995))
+foreach (var obj in characters.Where(c => c.YearCreated == 1995).Select(c => new { c.Name, c.Description }))
 {
     // which characters were created in 1995
     //Console.WriteLine(character.Display());
     //Name Only
-    Console.WriteLine(character.Name);
+    //Console.WriteLine(character.Name);
+    Console.WriteLine($"{obj.Name} - {obj.Description}");
 }
