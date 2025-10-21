@@ -122,3 +122,6 @@ foreach (var characterByYearCreated in CharactersByYearCreated)
 }
 
 
+//[1.19a] How many character(s) were created in 1981 (all series)?
+Console.WriteLine($"How many characters were created in the year 1981?: {characters.Count(c => c.YearCreated == 1981)}");
+
