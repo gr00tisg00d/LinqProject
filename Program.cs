@@ -103,3 +103,9 @@ Console.WriteLine($"There are {characters.Max(c => c.Name!.Length)} letters in t
 // how many characters appear in Donkey Kong and not in Mario?
 int DkNotMarioCount = characters.Where(c => c.Series.Contains("Donkey Kong") && !c.Series.Contains("Mario")).Count();
 Console.WriteLine($"There are {DkNotMarioCount} characters that appear in Donkey Kong and Not in Mario series");
+
+// which characters have the longest name?
+foreach(string? name in characters.Where(c => c.Name!.Length == LengthOfName).Select(c => c.Name))
+{
+  Console.WriteLine($"\t{name}");
+}
