@@ -54,4 +54,12 @@ foreach (Character character in characters.Skip(5).Take(5))
 
     // how many characters were created in 1995
     Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1995)}");
+
+
+}
+
+// which characters were created in 1995
+foreach (Character character in characters.Where(c => c.YearCreated == 1995))
+{
+    Console.WriteLine(character.Display());
 }
