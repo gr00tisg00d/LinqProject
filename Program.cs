@@ -199,8 +199,9 @@ Console.WriteLine($"Are there any characters with no alias in the Donkey Kong Se
 Console.WriteLine($"How many?: {characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0).Count()}");
 
 //[1.21i] List the character(s) with no alias (Donkey Kong series) - return character name and alias only.
-
-//
+foreach(var character in characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0).Select(c => new CharacterDTO{Name = c.Name, Alias = c.Alias})) {
+    Console.WriteLine(character.Name + string.Join(", ", character.Alias));
+};
 
 //[1.22a] Do any character(s) have an alias of Snowmad King (return type must be boolean)?
 
