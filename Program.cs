@@ -240,6 +240,9 @@ foreach( var character in characters.Where(c => c.Series.Contains("Mario") && c.
 Console.WriteLine(characters.Where(c => c.Series.Contains("Mario")).Count(c => c.Species.Contains("Koopa")));
 
 //[1.25d] List the character(s) in the Mario series that are Koopa species - return character name only.
+foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.Species.Contains("Koopa")).Select(c => new CharacterDTO{ Name = c.Name})) {
+    Console.WriteLine(character.Name);
+};
 
 
 //[1.25e] How many character(s) in the Mario series are something other than Human or Koopa species?
