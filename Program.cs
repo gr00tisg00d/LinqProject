@@ -196,6 +196,7 @@ foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.A
 Console.WriteLine($"Are there any characters with no alias in the Donkey Kong Series?: {characters.Where(c => c.Series.Contains("Donkey Kong")).Any(c => c.Alias.Count == 0)}");
 
 //[1.21h] How many character(s) with no alias (Donkey Kong series)?
+Console.WriteLine($"How many?: {characters.Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0).Count()}");
 
 //[1.21i] List the character(s) with no alias (Donkey Kong series) - return character name and alias only.
 
