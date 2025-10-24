@@ -220,10 +220,10 @@ foreach(var character in characters.Where(c => c.Alias.Contains("Winter Kong")).
 };
 
 //[1.24a] How many character(s) have a species of Kremling?
+Console.WriteLine(characters.Count(c => c.Species.Contains("Kremling")));
 
 //[1.24b] List the character(s) that have a species of Kremling - return character name only.
 
-//
 
 //[1.25a] How many character(s) in the Mario series are Human species?
 
