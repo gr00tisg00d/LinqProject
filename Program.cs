@@ -212,10 +212,12 @@ foreach(var character in characters.Where(c => c.Alias.Contains("Snowmad King"))
 };
 
 //[1.23a] Do any character(s) that have an alias of Winter Kong (return type must be boolean)?
+Console.WriteLine($"Alias's that contain Winter Kong: {characters.Any(c => c.Alias.Contains("Winter Kong"))}");
 
 //[1.23b] List the character(s) that have an alias of Winter Kong - return character name and alias only.
-
-//
+//foreach(var character in characters.Where(c => c.Alias.Contains("Winter Kong")).Select(c => new CharacterDTO{ Name = c.Name, Alias = c.Alias })){
+//    Console.WriteLine($"{character.Name} | {string.Join(", ", character.Alias)}");
+//};
 
 //[1.24a] How many character(s) have a species of Kremling?
 
