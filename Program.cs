@@ -168,3 +168,6 @@ foreach (var character in characters.Where(c => c.FirstAppearance.Contains("Donk
     Console.WriteLine($"{character.Name}");
 }
 ;
+
+//[1.21a] Are there any character(s) with no alias (all series)?
+Console.WriteLine($"Are there any characters with no alias in all series?: {characters.Any(c => c.Alias.Count == 0)}");
