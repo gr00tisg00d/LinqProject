@@ -160,3 +160,11 @@ foreach (var (character, index) in characters.Where(c => c.Series.Contains("Donk
 
 //[1.20a] How many character(s) made their first appearance in Donkey Kong 64?
 Console.WriteLine($"All characters who's first appearance where in Donkey Kong 64: {characters.Where(c => c.FirstAppearance.Contains("Donkey Kong 64")).Count()}");
+
+//[1.20b] List the character(s) that made their first appearance in Donkey Kong 64 - return character name only.
+Console.WriteLine("All characters who's first appearance is from Donkey Kong 64: ");
+foreach (var character in characters.Where(c => c.FirstAppearance.Contains("Donkey Kong 64")).Select(c => new CharacterDTO { Id = c.Id, Name = c.Name, Series = c.Series }))
+{
+    Console.WriteLine($"{character.Name}");
+}
+;
