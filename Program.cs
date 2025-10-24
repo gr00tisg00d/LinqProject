@@ -193,6 +193,7 @@ foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.A
 };
 
 //[1.21g] Are there any character(s) with no alias (Donkey Kong series)?
+Console.WriteLine($"Are there any characters with no alias in the Donkey Kong Series?: {characters.Where(c => c.Series.Contains("Donkey Kong")).Any(c => c.Alias.Count == 0)}");
 
 //[1.21h] How many character(s) with no alias (Donkey Kong series)?
 
