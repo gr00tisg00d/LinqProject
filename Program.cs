@@ -150,3 +150,11 @@ foreach (var character in characters.Where(c => c.Series.Contains("Mario") && c.
 //[1.19e] How many character(s) were created in 1981 (Donkey Kong series)?
 Console.WriteLine($"\nHow many characters created from the Donkey Kong series in the year 1981?: {characters.Where(c => c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Count()}");
 
+//[1.19f] List the character(s) created in 1981 (Donkey Kong series) - return character name only.
+Console.WriteLine("These are the characters from the Donkey Kong series that were created in the year 1981: ");
+foreach (var (character, index) in characters.Where(c => c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Select(c => new CharacterDTO { Id = c.Id, Name = c.Name, Series = c.Series }).Select((c, i) => (c, i + 1)))
+{
+    Console.WriteLine($"{index}.) {character.Name}");
+}
+;
+
