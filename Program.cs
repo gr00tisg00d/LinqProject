@@ -248,7 +248,9 @@ foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.S
 Console.WriteLine($"Characters in Mario series that are NOT Human or Koopa: {characters.Where(c => c.Series.Contains("Mario") && !c.Species.Contains("Human") && !c.Species.Contains("Koopa")).Count()}");
 
 //[1.25f] List the character(s) in the Mario series that are something other than Human or Koopa species - return character name and species only.
-
+foreach( var character in characters.Where(c => c.Series.Contains("Mario") && !c.Species.Contains("Human") && !c.Species.Contains("Koopa")).Select(c => new CharacterDTO{Name = c.Name, Species = c.Species})) {
+    Console.WriteLine($"Name: {character.Name}\nSpecies: {character.Species}");
+}
 
 //[1.26] List the character(s) in the Donkey Kong series that are something other than Human or Kong species - return character name and species only?
 
