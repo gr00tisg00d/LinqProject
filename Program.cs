@@ -158,3 +158,5 @@ foreach (var (character, index) in characters.Where(c => c.Series.Contains("Donk
 }
 ;
 
+//[1.20a] How many character(s) made their first appearance in Donkey Kong 64?
+Console.WriteLine($"All characters who's first appearance where in Donkey Kong 64: {characters.Where(c => c.FirstAppearance.Contains("Donkey Kong 64")).Count()}");
