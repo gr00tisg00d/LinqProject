@@ -253,4 +253,6 @@ foreach( var character in characters.Where(c => c.Series.Contains("Mario") && !c
 }
 
 //[1.26] List the character(s) in the Donkey Kong series that are something other than Human or Kong species - return character name and species only?
-
+foreach( var character in characters.Where(c => c.Series.Contains("Donkey Kong") && !c.Species.Contains("Human") && !c.Species.Contains("Kong")).Select(c => new CharacterDTO{Name = c.Name, Species = c.Species})) {
+    Console.WriteLine($"Name: {character.Name}\nSpecies: {character.Species}");
+}
