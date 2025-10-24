@@ -128,10 +128,22 @@ Console.WriteLine($"How many characters were created in the year 1981?: {charact
 //[1.19b] List the character(s) created in that 1981 (all series) - return character name and series only.
 foreach (var character in characters.Where(c => c.YearCreated == 1981).Select(c => new CharacterDTO { Id = c.Id, Name = c.Name, Series = c.Series }))
 {
-    Console.WriteLine($"{character.Name} - {character.Series}");
+    Console.WriteLine($"{character.Name} - {string.Join(", ", character.Series)}");
+    // We can call string.Join to convert the list into a readable string. Otherwise it prints an object rather than a string.
 }
 ;
 
 //[1.19c] How many character(s) were created in 1981 (Mario series)?
-Console.WriteLine($"There are {characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Count()} characters created in 1981 in the Mario series");
+Console.WriteLine($"There are {characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Count()} characters created in 1981 in the Mario series.");
+
+//[1.19d] List the character(s) created in that 1981 (Mario series) - return character name only.
+// 1.) Filtering: (Where)
+// 2.) Projection: (Select)
+// 3.) Ordering: (None)
+// 4.) Element: (None)
+// 5.) Aggregation: (None)
+// 6.) Quantifiers: (All || None)
+Console.WriteLine($"These are all characters from the Mario series, created in the year of 1981: ");
+foreach (var character in characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Select(c => new CharacterDTO { Id = c.Id, Name = c.Name, Series = c.Series }))
+    Console.WriteLine($"{character.Name}");
 
