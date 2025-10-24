@@ -188,6 +188,9 @@ Console.WriteLine($"Are there any characters with no alias in the Mario Series?:
 Console.WriteLine($"How many?: {characters.Where(c => c.Series.Contains("Mario") && c.Alias.Count == 0).Count()}");
 
 //[1.21f] List the character(s) with no alias (Mario series) - return character name and alias only.
+foreach(var character in characters.Where(c => c.Series.Contains("Mario") && c.Alias.Count == 0).Select(c => new CharacterDTO{Name = c.Name, Alias = c.Alias})) {
+    Console.WriteLine(character.Name + string.Join(", ", character.Alias));
+};
 
 //[1.21g] Are there any character(s) with no alias (Donkey Kong series)?
 
