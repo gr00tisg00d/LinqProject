@@ -142,8 +142,11 @@ Console.WriteLine($"There are {characters.Where(c => c.Series.Contains("Mario") 
 // 3.) Ordering: (None)
 // 4.) Element: (None)
 // 5.) Aggregation: (None)
-// 6.) Quantifiers: (All || None)
+// 6.) Quantifiers: (None)
 Console.WriteLine($"These are all characters from the Mario series, created in the year of 1981: ");
 foreach (var character in characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Select(c => new CharacterDTO { Id = c.Id, Name = c.Name, Series = c.Series }))
     Console.WriteLine($"{character.Name}");
+
+//[1.19e] How many character(s) were created in 1981 (Donkey Kong series)?
+Console.WriteLine($"\nHow many characters created from the Donkey Kong series in the year 1981?: {characters.Where(c => c.Series.Contains("Donkey Kong") && c.YearCreated == 1981).Count()}");
 
