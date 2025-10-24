@@ -125,3 +125,13 @@ foreach (var characterByYearCreated in CharactersByYearCreated)
 //[1.19a] How many character(s) were created in 1981 (all series)?
 Console.WriteLine($"How many characters were created in the year 1981?: {characters.Count(c => c.YearCreated == 1981)}");
 
+//[1.19b] List the character(s) created in that 1981 (all series) - return character name and series only.
+foreach (var character in characters.Where(c => c.YearCreated == 1981).Select(c => new CharacterDTO { Id = c.Id, Name = c.Name, Series = c.Series }))
+{
+    Console.WriteLine($"{character.Name} - {character.Series}");
+}
+;
+
+//[1.19c] How many character(s) were created in 1981 (Mario series)?
+Console.WriteLine($"There are {characters.Where(c => c.Series.Contains("Mario") && c.YearCreated == 1981).Count()} characters created in 1981 in the Mario series");
+
