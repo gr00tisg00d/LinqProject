@@ -185,6 +185,7 @@ foreach(var character in characters.Where(c => c.Alias.Count == 0).Select(c => n
 Console.WriteLine($"Are there any characters with no alias in the Mario Series?: {characters.Where(c => c.Series.Contains("Mario")).Any(c => c.Alias.Count == 0)}");
 
 //[1.21e] How many character(s) with no alias (Mario series)?
+Console.WriteLine($"How many?: {characters.Where(c => c.Series.Contains("Mario") && c.Alias.Count == 0).Count()}");
 
 //[1.21f] List the character(s) with no alias (Mario series) - return character name and alias only.
 
