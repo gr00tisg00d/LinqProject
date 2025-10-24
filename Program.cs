@@ -229,6 +229,7 @@ foreach(var character in characters.Where(c => c.Species.Contains("Kremling")).S
 }
 ;
 //[1.25a] How many character(s) in the Mario series are Human species?
+Console.WriteLine(characters.Where(c => c.Series.Contains("Mario") && c.Species.Contains("Human")).Count());
 
 //[1.25b] List the character(s) in the Mario series that are Human species - return character name only.
 
