@@ -232,6 +232,9 @@ foreach(var character in characters.Where(c => c.Species.Contains("Kremling")).S
 Console.WriteLine(characters.Where(c => c.Series.Contains("Mario") && c.Species.Contains("Human")).Count());
 
 //[1.25b] List the character(s) in the Mario series that are Human species - return character name only.
+foreach( var character in characters.Where(c => c.Series.Contains("Mario") && c.Species.Contains("Human")).Select(c => new CharacterDTO{ Name = c.Name }) ) {
+    Console.WriteLine(character.Name);
+};
 
 //[1.25c] How many character(s) in the Mario series are Koopa species?
 
